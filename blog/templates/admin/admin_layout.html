@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <style type="text/tailwindcss">
+     .container{
+       @apply max-w-6xl mx-auto px-4
+     }
+   </style>
+    <title>
+        {% block title %}
+         Admin
+        {% endblock %}
+    </title>
+</head>
+<body>
+    <!--navbar-->
+    <!-- <nav>
+    <a href="{% url 'home' %}">home</a>
+    <a href="{% url 'about' %} ">about</a>
+    </nav> -->
+   
+
+ <!-- messages -->
+   {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      {% if message.tags == 'success' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-green-500">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'error' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-red-600">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'info' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-sky-600">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'warning' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-yellow-500">
+        {{ message }}
+        </li>
+      {% else %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-slate-900">
+        {{ message }}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{% endif %}
+<!-- sidebar -->
+{% include 'partials/sidebar.html' %}
+   
+
+   <!-- main content -->
+    <main class="ml-[300px] p-6">
+        {% block content %}
+        
+
+        {% endblock %}
+    </main>
+
+    
+      
+    
+
+   <script src="{% static 'js/index.js' %}"></script>
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const messages = document.querySelectorAll('.messages li');
+      messages.forEach(msg => {
+        setTimeout(() => {
+          msg.classList.add('opacity-0'); // fade out
+          setTimeout(() => msg.remove(), 500); // remove after fade
+        }, 5000);
+    });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".collapsible-toggle").forEach((toggle) => {
+        toggle.addEventListener("click", function () {
+          let menu = this.nextElementSibling; // The submenu <ul>
+          let arrowIcon = this.querySelector(".arrow");
+  
+          if (menu.offsetHeight !== 0) {
+            menu.style.maxHeight = '0px';
+            arrowIcon.classList.remove("rotate-90");
+          } else {
+            menu.style.maxHeight = menu.scrollHeight + "px";
+            arrowIcon.classList.add("rotate-90");
+          }
+        });
+      });
+    });
+   </script>
+
+</body>
+</html>

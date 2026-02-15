@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <style type="text/tailwindcss">
+     .container{
+       @apply max-w-6xl mx-auto px-4
+     }
+   </style>
+    <title>
+        {% block title %}
+        Blog 
+        {% endblock %}
+    </title>
+</head>
+<body>
+    <!--navbar-->
+    <!-- <nav>
+    <a href="{% url 'home' %}">home</a>
+    <a href="{% url 'about' %} ">about</a>
+    </nav> -->
+   {% include 'partials/navbar.html' %}
+
+ <!-- messages -->
+   {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      {% if message.tags == 'success' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-green-500">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'error' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-red-600">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'info' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-sky-600">
+        {{ message }}
+        </li>
+      {% elif message.tags == 'warning' %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-yellow-500">
+        {{ message }}
+        </li>
+      {% else %}
+        <li class="absolute top-4 left-1/2 -translate-x-1/2 z-50 space-y-2 bg-white shadow py-4 px-6 rounded-md text-slate-900">
+        {{ message }}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{% endif %}
+    
+   
+
+   
+    <main>
+        {% block content %}
+        
+
+        {% endblock %}
+    </main>
+
+    
+      {% include 'partials/footer.html'%}
+    
+
+   <script src="{% static 'js/index.js' %}"></script>
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const messages = document.querySelectorAll('.messages li');
+      messages.forEach(msg => {
+        setTimeout(() => {
+          msg.classList.add('opacity-0'); // fade out
+          setTimeout(() => msg.remove(), 500); // remove after fade
+        }, 5000);
+    });
+    });
+   </script>
+
+</body>
+</html>
